@@ -5,21 +5,26 @@
 <title>Squad Arc</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css"></head>
 <body>
 <header>
-<strong><svg width="32" height="26" viewBox="0 0 36 28"><path d="M2 25Q16 -18 33 23" fill="none" stroke="#8ad2dc" stroke-width="3"/><circle cx="32" cy="21" r="4" fill="#ffb562"/></svg>Squad Arc</strong>
-<select id="maps" aria-label="Карта"></select>
-<div class="tabs"><button id="sat" class="active">Карта</button><button id="relief">Рельеф</button></div>
-<button id="grid" class="active">Сетка</button>
-<button id="toggle">Оверлей выкл.</button>
+<svg class="logo" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 35Q20 -17 42 35" fill="none" stroke="#80b600" stroke-width="5"/><path d="M28 34h15V19" transform="rotate(18 43 34)" fill="none" stroke="#80b600" stroke-width="5"/><circle cx="21" cy="32" r="5" fill="#fff"/></svg>
+<div class="brand"><strong>Squad Arc</strong><span id="overlayState">Оверлей выключен</span></div>
+<button id="help">Справка</button>
 <button id="calibrate">Калибровка</button>
-<button id="help" aria-label="Справка" title="Справка">?</button>
+<button id="toggle">Включить</button>
 </header>
 <main>
+<div class="workspace">
+<nav>
+<select id="maps" aria-label="Карта"></select>
+<div class="tabs"><button id="sat" class="active">Карта</button><button id="relief">Рельеф</button></div>
+<button id="grid" class="active" aria-pressed="true">Сетка</button>
+</nav>
 <section id="field">
 <canvas id="map" aria-label="Карта местности"></canvas>
 <div id="zoom"><button id="plus" title="Приблизить">+</button><button id="minus" title="Отдалить">−</button><button id="fit" title="Показать карту целиком">⛶</button></div>
 <div id="status">Загрузка карты…</div>
 <div id="legend" hidden>Ниже <i></i> Выше</div>
 </section>
+</div>
 <aside>
 <section>
 <label>Техника<select id="vehicle"></select></label>
@@ -28,7 +33,7 @@
 <section>
 <div class="row"><h2>Позиции</h2><button class="link" id="reset">Сбросить</button></div>
 <div class="pair"><button id="a"><i></i>Я <b id="apos">—</b></button><button id="b"><i></i>Цель <b id="bpos">—</b></button></div>
-<label class="row" id="fixed"><span><input id="manual" type="checkbox"> Задать дистанцию</span><span><input type="text" inputmode="decimal" id="range" aria-label="Дистанция в метрах" value="1000"> м</span></label>
+<div class="row" id="fixed"><label><input id="manual" type="checkbox"> Задать дистанцию</label><span><input type="text" inputmode="decimal" id="range" aria-label="Дистанция в метрах" value="1000"> м</span></div>
 <p id="guide"></p>
 </section>
 <section class="solution">
@@ -49,7 +54,7 @@
 </section>
 </aside>
 </main>
-<footer><span id="cursor">Колесо — масштаб · Перетаскивание — сдвиг</span><span>Ctrl + Alt + F8 &nbsp; Оверлей</span></footer>
+<footer><span id="cursor">Колесо — масштаб · Перетаскивание — сдвиг</span><span id="sync">Проверка карт…</span><button class="link" id="retry" hidden>Повторить</button><span>Ctrl + Alt + F8 &nbsp; Оверлей</span></footer>
 <dialog id="motionDialog">
 <div class="row"><h2>Подъём по F9</h2><button id="motionDone">Готово</button></div>
 <p id="motionName"></p>
@@ -65,7 +70,8 @@
 <div class="row"><h2>Как пользоваться</h2><button id="close">Закрыть</button></div>
 <p>Выберите карту и технику. Первым кликом отметьте машину, вторым — цель. Чтобы переместить машину, нажмите «Я». Кнопка «Сбросить» удаляет обе отметки.</p>
 <p>Для известной дистанции включите «Задать дистанцию», введите метры по горизонтали и щёлкните в направлении цели. Оранжевая метка встанет на окружности. Без направления одна дальность даёт множество точек.</p>
-<p>Включите оверлей и вернитесь в оконный или безрамочный режим Squad. Точка видна только при активном окне игры и наличии расчёта. Для проверки откройте «Калибровка». Настройте каждый зум отдельно.</p>
+<p>На первом запуске карты загружаются автоматически. Готовую карту можно выбрать сразу. Если соединение прервалось, нажмите «Повторить» в нижней части окна.</p>
+<p>Нажмите «Включить» и вернитесь в оконный или безрамочный режим Squad. Точка видна только при активном окне игры и наличии расчёта. Для проверки откройте «Калибровка». Настройте каждый зум отдельно.</p>
 <p>При прямой видимости совместите оранжевую точку с целью. При положительной поправке точка ниже центра, поэтому штатное перекрестие окажется выше цели. Если цель скрыта, ориентируйтесь по азимуту и углу, а не по изображению местности.</p>
 <p>Для миномётов используйте два деления неподвижной вертикальной шкалы. Если деления прокручиваются, выставляйте угол по числу на панели. Приложение не отслеживает движение ствола и не считывает данные из игры.</p>
 <p>Проверяется только рельеф. Здания, деревья, вода, уклон машины, ограничения сектора наведения и разброс могут повлиять на результат. Высоты относительные. Для Near Surface рассчитано время до земли.</p>

@@ -1,6 +1,7 @@
 # Windows, .NET and Python output
 /App/
 /App04/
+/App05/
 /dist/
 **/bin/
 **/obj/

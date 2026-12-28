@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {solveProfile} from '../model.mjs';
-import {garage} from '../App04/web/arsenal.js';
+import {garage} from '../App05/web/arsenal.js';
 import {project} from '../desktop/web/aim.js';
 const ids=new Set();
 let count=0;

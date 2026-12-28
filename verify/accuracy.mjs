@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
-import {garage} from '../App04/web/arsenal.js';
-import {solveProfile} from '../App04/web/model.js';
+import {garage} from '../App05/web/arsenal.js';
+import {solveProfile} from '../App05/web/model.js';
 import {project,liftPlan} from '../App04/web/aim.js';
 const rad=Math.PI/180;
 const results=[],aims=[];

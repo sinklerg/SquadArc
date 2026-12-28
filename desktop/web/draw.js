@@ -1,4 +1,4 @@
-const lime='#8ad2dc', orange='#ffb562', ink='#10191c', gray='#93a8ae';
+const lime='#a2d736', orange='#ffb562', ink='#151515', gray='#93a8ae';
 function line(c,x,y,u,v,color,w=1){
   c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
 }
@@ -40,18 +40,18 @@ function drawGrid(c,r,s,w,h){
     }
   }
 }
-export function renderMap(canvas,map,v,{a,b,range,grid,relief}){
-  const c=canvas.getContext('2d'),dpr=window.devicePixelRatio;
+export function renderMap(canvas,map,v,{a,b,range,grid}){
+  const c=canvas.getContext('2d'),dpr=Math.min(window.devicePixelRatio,1.5);
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   }
   c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
-  if(!map)return;
+  if(!map?.picture)return;
   const r={x:v.x,y:v.y,w:map.w*v.s,h:map.h*v.s};
   c.save();
   c.beginPath();c.rect(r.x,r.y,r.w,r.h);c.clip();
-  c.drawImage(relief?map.relief:map.sat,r.x,r.y,r.w,r.h);
+  c.drawImage(map.picture,r.x,r.y,r.w,r.h);
   if(grid)drawGrid(c,r,v.s,w,h);
   const project=p=>({x:r.x+p.x*v.s,y:r.y+p.y*v.s});
   if(a){
@@ -70,14 +70,14 @@ export function renderMap(canvas,map,v,{a,b,range,grid,relief}){
   c.restore();
   const meters=[10,20,50,100,200,300,500,1000].find(n=>n*v.s>=62)??1000;
   const span=meters*v.s;
-  c.fillStyle='#10191ccf';c.fillRect(w-span-38,h-46,span+24,32);
+  c.fillStyle='#151515cf';c.fillRect(w-span-38,h-46,span+24,32);
   line(c,w-span-26,h-21,w-26,h-21,'white',2);
   text(c,w-26-span/2,h-32,meters+' м',12);
 }
 export function scope(canvas,bearing,angle){
   const c=canvas.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,320,128);
   const radial=(cx,cy,r,deg)=>[cx+r*Math.sin(deg*Math.PI/180),cy-r*Math.cos(deg*Math.PI/180)];
-  circle(c,78,64,59,'#10191c');circle(c,78,64,59,'#40525a',1);
+  circle(c,78,64,59,'#151515');circle(c,78,64,59,'#40525a',1);
   for(let a=0;a<360;a+=10){
     line(c,...radial(78,64,56,a),...radial(78,64,a%30?53:49,a),gray);
     if(a%90===0)text(c,...radial(78,64,40,a),['С','В','Ю','З'][a/90],12);
@@ -104,7 +104,7 @@ export function profile(canvas,samples){
   const y=z=>124-96*(z-low)/span;
   c.beginPath();c.moveTo(12,148);
   samples.forEach((z,i)=>c.lineTo(12+616*i/(samples.length-1),y(z)));
-  c.lineTo(628,148);c.fillStyle='#284047';c.fill();
-  c.strokeStyle='#8ad2dc';c.lineWidth=3;c.stroke();
+  c.lineTo(628,148);c.fillStyle='#2c3919';c.fill();
+  c.strokeStyle='#a2d736';c.lineWidth=3;c.stroke();
   circle(c,12,y(samples[0]),8,lime);circle(c,628,y(samples.at(-1)),8,orange);
 }

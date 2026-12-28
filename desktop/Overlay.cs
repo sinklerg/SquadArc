@@ -14,7 +14,7 @@ internal sealed class Overlay : Form
     [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr h,ref Point p);
 #if ISOLATED
     internal readonly List<int> Recorded = new();
-    internal IntPtr SimulatedGame;
+    internal IntPtr SimulatedGame=IntPtr.Zero;
     internal bool Armed => armed;
     private static bool RegisterHotKey(IntPtr h,int id,uint mods,uint key)=>true;
     private static bool UnregisterHotKey(IntPtr h,int id)=>true;
@@ -69,7 +69,6 @@ internal sealed class Overlay : Form
         BackColor=TransparencyKey=Color.FromArgb(2,4,6);
         hotkey=RegisterHotKey(Handle,101,0x4003,(uint)Keys.F8);
         clock.Tick+=(_,_)=>RefreshHud();
-        clock.Start();
     }
     protected override void WndProc(ref Message m){
         if(m.Msg==0x312 && (int)m.WParam==102)StartMotion();
@@ -104,6 +103,7 @@ internal sealed class Overlay : Form
     }
     public void ClearAim(){
         Disarm();
+        clock.Stop();
         current=null; until=0; Hide();
     }
     public void Read(string json) {
@@ -114,6 +114,7 @@ internal sealed class Overlay : Form
             if(!data.Trial || current?.Trial!=true)usedTrial=false;
             current=data;
             until=data.Preview?Environment.TickCount64+5000:0;
+            clock.Enabled=data.Enabled||data.Preview;
             RefreshHud();
             Invalidate();
         } catch(JsonException){ ClearAim(); }
@@ -134,6 +135,11 @@ internal sealed class Overlay : Form
 #endif
     }
     internal void RefreshHud(){
+        if(current==null || (!current.Enabled && until<=Environment.TickCount64)){
+            clock.Stop();
+            if(Visible)Hide();
+            return;
+        }
         var win=foreground();
         bool preview=until>Environment.TickCount64 && win==main.Handle;
         if(armed&&(preview||armedWindow!=win||!Ready()))Disarm();
@@ -163,8 +169,8 @@ internal sealed class Overlay : Form
         float scale=Math.Clamp(ClientSize.Height/1000f,.85f,2);
         using var font=new Font("Segoe UI",14*scale,FontStyle.Bold,GraphicsUnit.Pixel);
         using var num=new Font("Consolas",18*scale,FontStyle.Bold,GraphicsUnit.Pixel);
-        using var bg=new SolidBrush(Color.FromArgb(23,30,34));
-        using var lime=new SolidBrush(Color.FromArgb(138,210,220));
+        using var bg=new SolidBrush(Color.FromArgb(16,16,16));
+        using var lime=new SolidBrush(Color.FromArgb(155,215,36));
         using var dot=new SolidBrush(Color.FromArgb(255,172,49));
         float dx=26*scale,dy=50*scale;
         var note=a.Note;

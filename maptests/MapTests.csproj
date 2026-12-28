@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../desktop/HeightCodec.cs" Link="HeightCodec.cs"/>
+    <Compile Include="../desktop/MapLibrary.cs" Link="MapLibrary.cs"/>
+  </ItemGroup>
+</Project>

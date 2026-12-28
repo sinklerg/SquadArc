@@ -1,7 +1,8 @@
 import {solveProfile} from './model.js';
+import {setupLibrary} from './library.js';
 import {garage} from './arsenal.js';
 import {updateHud} from './hud.js';
-import {loadMap,gridRef,solutionPoints,heightAt,path} from './geo.js';
+import {loadMap,gridRef,solutionPoints,heightAt,path,picture} from './geo.js';
 import {renderMap,scope,profile} from './draw.js';
 
 const $=id=>document.getElementById(id);
@@ -25,8 +26,24 @@ function populate(){
 populate();
 let map,serial=0,a=null,b=null,direction=null,mode='a',relief=false,grid=true;
 let v={x:0,y:0,s:1},minScale=1,drag=null;
+let profileCache;
+function groundPath(target){
+  if(profileCache?.map===map&&profileCache.a===a&&
+     profileCache.x===target.b.x&&profileCache.y===target.b.y)return profileCache.samples;
+  const samples=path(map,a,target.b,target.d);
+  profileCache={map,a,x:target.b.x,y:target.b.y,samples};
+  return samples;
+}
 const distance=()=>$('manual').checked?Number($('range').value.trim().replace(',','.')):null;
-const redraw=()=>renderMap(canvas,map,v,{a,b,range:distance(),grid,relief});
+let drawPending=false,controller,layerTicket=0;
+function redraw(){
+  if(drawPending||document.hidden)return;
+  drawPending=true;
+  requestAnimationFrame(()=>{
+    drawPending=false;
+    if(!document.hidden)renderMap(canvas,map,v,{a,b,range:distance(),grid});
+  });
+}
 const world=(x,y)=>({x:(x-v.x)/v.s,y:(y-v.y)/v.s});
 const inside=p=>map&&p.x>=0&&p.x<map.w&&p.y>=0&&p.y<map.h;
 function constrain(){
@@ -67,7 +84,7 @@ function update(){
       const target=solutionPoints(a,direction,distance(),map);
       b=target.b;bearing=target.bearing;
       const d=target.d;
-      samples=path(map,a,b,d);
+      samples=groundPath(target);
       const dz=samples.at(-1)-samples[0];
       set('dist',fmt(d)+' м');
       set('dz',(dz>0?'+':'')+fmt(dz)+' м');
@@ -87,34 +104,58 @@ function update(){
     }
   }catch(e){set('warning',e.message);}
   set('apos',a?gridRef(a):'—');set('bpos',b?gridRef(b):'—');
-  scope($('scope'),bearing,angle);profile($('profile'),samples);
+  if($('graphs').open){scope($('scope'),bearing,angle);profile($('profile'),samples);}
   updateHud(vehicle,round,hud);
   redraw();
 }
 function reset(){
-  a=b=direction=drag=null;mode='a';update();
+  a=b=direction=drag=profileCache=null;mode='a';update();
 }
 async function changeMap(){
   const id=$('maps').value,ticket=++serial;
-  map=null;reset();$('status').hidden=false;set('status','Загрузка карты…');
+  controller?.abort();controller=new AbortController();
+  map?.picture?.close();map=null;reset();$('status').hidden=false;set('status','Загрузка карты…');
   try{
-    const next=await loadMap(catalog.find(m=>m.id===id));
+    const next=await loadMap(catalog.find(m=>m.id===id),controller.signal);
     if(ticket!==serial)return;
-    map=next;fit();$('status').hidden=true;
-    localStorage.setItem('arcMap',id);
+    map=next;fit();await showPicture();
+    if(ticket===serial)localStorage.setItem('arcMap',id);
   }catch(e){
-    if(ticket===serial)set('status','Не удалось открыть карту. Проверьте папку web/maps.');
+    if(ticket===serial)set('status','Не удалось прочитать карту. Перезапустите приложение для проверки файлов.');
+    if(ticket===serial)console.error(e);
+  }
+}
+async function showPicture(){
+  if(!map||document.hidden)return;
+  const snapshot=map,request=++layerTicket;
+  try{
+    const img=await picture(snapshot,relief,controller.signal);
+    if(request!==layerTicket||snapshot!==map||document.hidden){img.close();return;}
+    map.picture?.close();
+    map.picture=img;$('status').hidden=true;redraw();
+  }catch(e){
+    if(snapshot!==map||request!==layerTicket)return;
+    $('status').hidden=false;set('status','Ошибка подложки. Выберите другую карту или повторите загрузку.');
     console.error(e);
   }
 }
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    layerTicket++;
+    map?.picture?.close();
+    if(map)map.picture=null;
+    canvas.width=canvas.height=1;
+  }else if(map)showPicture();
+});
 function layer(flag){
+  if(flag===relief&&map?.picture)return;
   relief=flag;$('legend').hidden=!flag;
   $('sat').classList.toggle('active',!flag);
-  $('relief').classList.toggle('active',flag);redraw();
+  $('relief').classList.toggle('active',flag);showPicture();
 }
 canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.25:0.8,e.offsetX,e.offsetY);};
 canvas.onpointerdown=e=>{
-  if(!map||e.button!==0)return;
+  if(!map?.picture||e.button!==0)return;
   canvas.setPointerCapture(e.pointerId);
   drag={x:e.offsetX,y:e.offsetY,ox:v.x,oy:v.y,moved:false};
 };
@@ -134,7 +175,7 @@ canvas.onpointermove=e=>{
 canvas.onpointerup=e=>{
   const click=drag&&!drag.moved;drag=null;canvas.style.cursor='';
   const p=world(e.offsetX,e.offsetY);
-  if(!click||!inside(p))return;
+  if(!click||!map?.picture||!inside(p))return;
   if(mode==='a'){a=p;mode='b';}else direction=p;
   update();
 };
@@ -151,16 +192,13 @@ $('vehicle').onchange=()=>{populate();update();};
 $('shell').onchange=update;
 $('sat').onclick=()=>layer(false);
 $('relief').onclick=()=>layer(true);
-$('grid').onclick=()=>{grid=!grid;$('grid').classList.toggle('active',grid);redraw();};
+$('grid').onclick=()=>{grid=!grid;$('grid').classList.toggle('active',grid);$('grid').setAttribute('aria-pressed',String(grid));redraw();};
 $('fit').onclick=fit;$('plus').onclick=()=>zoom(1.5);$('minus').onclick=()=>zoom(1/1.5);
 $('help').onclick=()=>$('about').showModal();$('close').onclick=()=>$('about').close();
+$('graphs').ontoggle=()=>{if($('graphs').open)update();};
 new ResizeObserver(fit).observe(canvas);
 let catalog;
 try{
   catalog=await (await fetch('maps.json')).json();
-  for(const m of catalog)$('maps').add(new Option(m.name,m.id));
-  const saved=localStorage.getItem('arcMap');
-  $('maps').value=catalog.some(m=>m.id===saved)?saved:'gorodok';
-  $('maps').onchange=changeMap;
-  await changeMap();
+  setupLibrary(catalog,$('maps'),changeMap);
 }catch(e){set('status','Ошибка загрузки каталога карт.');console.error(e);}

@@ -1,0 +1,106 @@
+{
+  "albasrah": {
+    "image": "112658516f313ec2f4e27b44e3d1a2c525a4144cd95271f8978e477626f3e418",
+    "terrain": "18da6b159b060071aa612ab10b97903f215bf00f095c02b287267644538e1253"
+  },
+  "anvil": {
+    "image": "f42c001af53deed66665816407c4d3f66a926a68a06402c36d948f6a82ed24b6",
+    "terrain": "be4b0c390c43de00d9171da8ec418afcc096e1c7e4702a57679245e48e8961f3"
+  },
+  "blackcoast": {
+    "image": "a3c4abf549c5e176d3ca978ce8bd887315544d38a04a3cce0f35f677fef9a600",
+    "terrain": "deae64142291c531423b3c73b0ab3a1e01c95dbf3295d258c6731796fb5cc132"
+  },
+  "chora": {
+    "image": "bef7de1d5b6905b8c38345d814d64d1d81887de09a17cace214480d086d14e41",
+    "terrain": "25c2af31d51615e2bcbaa008d7eb281a8c0d0e7034d441cf750dd255d09fa5f6"
+  },
+  "fallujah": {
+    "image": "008aea743a53248a0cd1bec8bb3586211e75efe6fb3c9e61bb247db34d97f74c",
+    "terrain": "c564f0585938d5fc39ab164eb0c883f8a9b85dba4b7f7251bade53d840c613c6"
+  },
+  "foolsroad": {
+    "image": "8d1ec81217a906183c087620781291e674eaa1715b2be2e89c244d9eab016f97",
+    "terrain": "9e9f8f5f7f40c104ddc39fc071ddae6d8205ac35e4b036cbde942341806d88ed"
+  },
+  "goosebay": {
+    "image": "3cc3d77ae31eadd7ff19ca08e87e8a9ff9296ad04a4709d29da0289bd4ebc767",
+    "terrain": "3c0777931f7ca32817a8ae7cc5d88f7949c58f6f2faf785939d99811bead66ab"
+  },
+  "gorodok": {
+    "image": "74932e217b85102bb8daf863057de4d93c29ee9e1156b80e306f88b13a5cf794",
+    "terrain": "2a3749eb1027680bd79b56e9200a8ac32fd8fd8d940157acad951922482100ed"
+  },
+  "harju": {
+    "image": "d2ec2d98bf78b1f6639213cab7eb17b09373820fdf54ae0fe4d255c97bc01fdb",
+    "terrain": "8d59d0af0b8f18a938d040c0676dbc1ecb34a1f638cd1a863c8f27a199011dd5"
+  },
+  "jensen": {
+    "image": "0f80fcd485a91c08cda9bb970ffad960842ba73b9a823108240ab9686c8ebf02",
+    "terrain": "5e99ca40f0fa58ccc1fec689fab5576a31f373d5f6e26d031c72e073b6fa1488"
+  },
+  "kamdesh": {
+    "image": "20520563584792e55d2f54dd7834609eab17c0c5fd22581ba000238227054876",
+    "terrain": "271c29e0204c1e57732b5d9cad766609669875ebdd3faee4539993984aa89e28"
+  },
+  "kohat": {
+    "image": "38b1a52bbe529517784b232f5e6dea850d309ddcad6871e19d537ad79ef13e28",
+    "terrain": "0bfffb65139f0bbd7c50a8b722c4393be52d724dbf7b26ae20e11ae3c1954fc6"
+  },
+  "kokan": {
+    "image": "21ef49cc7d7e1281856dc6f314aaf4c4c5887d774ceaaa01ac251c2c53775da8",
+    "terrain": "e1f4f28c49ee437dbf9addb275b2124d6a3d44353700366f53738bb3d14d4548"
+  },
+  "lashkar": {
+    "image": "377f8c7e5d89a1e25b115863fc098ba0fa024b9b31601804c7ef138ac9f0bd8b",
+    "terrain": "e1ca7a3fc7e743c6d26b7276be03e4d759b2d3885886fbcc1070aaf2b2175231"
+  },
+  "logar": {
+    "image": "371e0caa1fb4aef1227c39ce8771856d0d29a3bd4d8aa9fa32428ca1dd24a652",
+    "terrain": "a8e911dae9897a520e1ff20e6e267044455ddddb1526813ede89a9e50756fbbc"
+  },
+  "manicouagan": {
+    "image": "a6fad76abbd1c73c2421a14a042683f8fa8f2f5baa0fa627b1133f2a7c76ba7b",
+    "terrain": "9fbffa46b6bdc32774a3af1a6840be6db9f03d225c37b6a97311b4dbf552cad3"
+  },
+  "mestia": {
+    "image": "ce36e0c740faadbc394dd90e282d526ddfcbe477a5e8ad4659abc99b294451f2",
+    "terrain": "8de8b25f5ca1cfb07c12eec138fab913324bed69752dc5076bd9475f8ae9a066"
+  },
+  "mutaha": {
+    "image": "adceee196bdf14f2984212fac3c34d71568f937def4b060e7670629f7f6de07e",
+    "terrain": "43a224931d43e2ce3c30c8eeb1e9108d4bd06f9670d96cd5780a04c232a2fee4"
+  },
+  "narva": {
+    "image": "3cb0b784170dab710f1b80d6d377d3d44a8b1cc4641fd729d1c92e9819ccf0ae",
+    "terrain": "87c29dcfc5c7d698c2b57e69a1b65f667f004aec66c7f8c5e45e101dee3ff647"
+  },
+  "oskilriver": {
+    "image": "67d332cad7bfe130ddd8054cb94a854827e5c9ca4b854f3186a6c5075308c832",
+    "terrain": "f298ba43365424ef013a199514078990c81c52d1964d6eaa7542c2241052b23a"
+  },
+  "pacific": {
+    "image": "810263758036557c6536d0c7d50ee9310b1a74a5544257ff6c7f58a1b204bf7e",
+    "terrain": "a413130c01ecec290a63362026312b0af35bd0009c73c9afea17a6a733bc06d7"
+  },
+  "sanxian": {
+    "image": "39d89414cb4d302aa822d8eb593fecf78ffb22dc5e29c74713aef2420e0358e7",
+    "terrain": "99611d9eaf21e531a90cf249417fcae4abeb216aef28fa7c249a759eaac7ea50"
+  },
+  "skorpo": {
+    "image": "935aedda8ff242d5daf0f1041136674e71f3025463f92a5eb707e818281ab8f5",
+    "terrain": "8963206552a42acbec988f6b29c8b45fc80055a640fdb3e85f8b2e40157ebd9a"
+  },
+  "sumari": {
+    "image": "5a9f89a86317d84b5f22b3b563c00eebfd304d17b95a10dfb864a56fee1a25cf",
+    "terrain": "2425dae65a7ef515473227c53dd9c47ef10671177379886343fd209b147311e6"
+  },
+  "tallil": {
+    "image": "ba6c53fbb36445676edaf3932db5dda3e8b51387be8322fd8ce0771408ab8a39",
+    "terrain": "a30250191468340d45da345bf3297749e3705519cd224c88f3f5e2c81ca01495"
+  },
+  "yehorivka": {
+    "image": "d59dc7ae0b813578022c71ac4aff6474d5a69560b527c0e4c9033cbb89df4385",
+    "terrain": "64083a1b9cf1d6389566fce64166ab6d9a716c795dedc82a0f2376f7632355e7"
+  }
+}

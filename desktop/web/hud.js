@@ -58,7 +58,9 @@ function read(){
 }
 function publish(preview=false){
   $('toggle').classList.toggle('active',active);
-  $('toggle').textContent=active?'Оверлей вкл.':'Оверлей выкл.';
+  $('toggle').textContent=active?'Выключить':'Включить';
+  $('overlayState').textContent=active?'Оверлей включён':'Оверлей выключен';
+  $('overlayState').classList.toggle('on',active);
   $('testHud').disabled=true;
   const info=$('hudText');
   const message=text=>{info.textContent=text;$('result').textContent=text;};
@@ -101,7 +103,13 @@ $('gain').oninput=()=>{localStorage.setItem(pref()+':gain',$('gain').value);publ
 $('origin').oninput=()=>publish();
 $('calibrate').onclick=()=>$('settings').showModal();
 $('done').onclick=()=>$('settings').close();
-$('settings').onclose=()=>{style();publish();};
+$('settings').onclose=()=>{
+  if(objectUrl){
+    URL.revokeObjectURL(objectUrl);objectUrl=null;
+    $('shot').hidden=true;$('shot').removeAttribute('src');$('photo').value='';
+  }
+  style();publish();
+};
 $('testHud').onclick=()=>{
   $('settings').close();
   setTimeout(()=>publish(true),100);
@@ -169,8 +177,9 @@ $('shot').onclick=e=>{
 };
 if(api){
   api.addEventListener('message',e=>{
+    if(typeof e.data!=='string')return;
     if(e.data==='toggle'){if(key)toggle();return;}
-    $('hotkey').textContent=e.data==='hotkey'?'Ctrl + Alt + F8 переключает оверлей в игре.':'Сочетание занято. Используйте кнопку «Оверлей».';
+    $('hotkey').textContent=e.data==='hotkey'?'Ctrl + Alt + F8 переключает оверлей в игре.':'Сочетание занято. Используйте кнопку «Включить».';
   });
   send('ready');
 }else{
