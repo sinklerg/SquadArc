@@ -1,0 +1,184 @@
+[
+  {
+    "id": "albasrah",
+    "name": "Al Basrah",
+    "w": 4000,
+    "h": 4000,
+    "z": 0.087813952
+  },
+  {
+    "id": "anvil",
+    "name": "Anvil",
+    "w": 3060,
+    "h": 3060,
+    "z": 0.226426712
+  },
+  {
+    "id": "blackcoast",
+    "name": "Black Coast",
+    "w": 4598,
+    "h": 4599,
+    "z": 0.358381824
+  },
+  {
+    "id": "chora",
+    "name": "Chora",
+    "w": 4064,
+    "h": 4064,
+    "z": 0.982942589
+  },
+  {
+    "id": "fallujah",
+    "name": "Fallujah",
+    "w": 3005,
+    "h": 3005,
+    "z": 0.14797459
+  },
+  {
+    "id": "foolsroad",
+    "name": "Fools Road",
+    "w": 1774,
+    "h": 1774,
+    "z": 0.20168671
+  },
+  {
+    "id": "goosebay",
+    "name": "Goose Bay",
+    "w": 4031,
+    "h": 4031,
+    "z": 0.274412178
+  },
+  {
+    "id": "gorodok",
+    "name": "Gorodok",
+    "w": 4064,
+    "h": 4064,
+    "z": 0.173697718
+  },
+  {
+    "id": "harju",
+    "name": "Harju",
+    "w": 4032,
+    "h": 4032,
+    "z": 0.229927482
+  },
+  {
+    "id": "jensen",
+    "name": "Jensen",
+    "w": 4008,
+    "h": 4008,
+    "z": 0.185722727
+  },
+  {
+    "id": "kamdesh",
+    "name": "Kamdesh",
+    "w": 4032,
+    "h": 4032,
+    "z": 0.387570609
+  },
+  {
+    "id": "kohat",
+    "name": "Kohat",
+    "w": 4617,
+    "h": 4617,
+    "z": 0.750167993
+  },
+  {
+    "id": "kokan",
+    "name": "Kokan",
+    "w": 2496,
+    "h": 2496,
+    "z": 0.174065564
+  },
+  {
+    "id": "lashkar",
+    "name": "Lashkar",
+    "w": 4334,
+    "h": 4334,
+    "z": 0.321048558
+  },
+  {
+    "id": "logar",
+    "name": "Logar",
+    "w": 1761,
+    "h": 1761,
+    "z": 0.248098348
+  },
+  {
+    "id": "manicouagan",
+    "name": "Manicouagan",
+    "w": 4031,
+    "h": 4031,
+    "z": 0.403959641
+  },
+  {
+    "id": "mestia",
+    "name": "Mestia",
+    "w": 2400,
+    "h": 2400,
+    "z": 0.493831859
+  },
+  {
+    "id": "mutaha",
+    "name": "Mutaha",
+    "w": 2755,
+    "h": 2755,
+    "z": 0.112586966
+  },
+  {
+    "id": "narva",
+    "name": "Narva",
+    "w": 2800,
+    "h": 2800,
+    "z": 0.205154741
+  },
+  {
+    "id": "oskilriver",
+    "name": "Oskil River",
+    "w": 3400,
+    "h": 3400,
+    "z": 0.174550165
+  },
+  {
+    "id": "pacific",
+    "name": "Pacific",
+    "w": 4032,
+    "h": 4032,
+    "z": 0.317704444
+  },
+  {
+    "id": "sanxian",
+    "name": "Sanxian",
+    "w": 4600,
+    "h": 4600,
+    "z": 0.233953671
+  },
+  {
+    "id": "skorpo",
+    "name": "Skorpo",
+    "w": 6849,
+    "h": 6869,
+    "z": 2.086916336
+  },
+  {
+    "id": "sumari",
+    "name": "Sumari",
+    "w": 1300,
+    "h": 1300,
+    "z": 0.267739565
+  },
+  {
+    "id": "tallil",
+    "name": "Tallil",
+    "w": 4680,
+    "h": 4680,
+    "z": 0.152035884
+  },
+  {
+    "id": "yehorivka",
+    "name": "Yehorivka",
+    "w": 6350,
+    "h": 6350,
+    "z": 0.485970247
+  }
+]

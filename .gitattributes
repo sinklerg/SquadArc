@@ -1,0 +1,10 @@
+* text=auto
+*.png binary
+*.ico binary
+*.csv text eol=crlf
+*.cs text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+

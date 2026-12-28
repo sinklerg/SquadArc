@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squad Arc · Навесная стрельба</title>
+<style>/*style*/</style>
+<main>
+<header><strong><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 25Q16 -18 33 23M2 25H13M27 25H35" fill="none" stroke="currentColor" stroke-width="3"/></svg>SQUAD ARC</strong><small>V0.1 &nbsp; / &nbsp; SQUAD 10.7.1</small></header>
+<h1>Навесная стрельба</h1>
+<div class="columns">
+<section aria-label="Ввод">
+<label>Техника<select id="vehicle"><option value="m121">M1064A3 · M121</option><option value="pickup">Пикап · Technical Mortar</option></select></label>
+<label id="ammo">Боеприпас<select id="shell"><option value="impact">Impact · при ударе</option><option value="air">Near Surface · над землёй</option></select></label>
+<div class="tabs">
+<label><input name="mode" type="radio" checked id="manual">Дальность</label>
+<label><input name="mode" type="radio" id="grid">Квадраты</label>
+</div>
+<label id="direct">По горизонтали, м<input id="range" inputmode="decimal" value="1000"></label>
+<div id="coords" hidden>
+<div class="pair"><label>Техника<input id="from" value="D5-5-5"></label><label>Цель<input id="to" value="G4-8-3"></label></div>
+<p>Сетка 300 м · латиница · 7 слева вверху, 1 слева внизу.</p>
+</div>
+<label>Перепад высот, м<input id="height" value="0" inputmode="text"></label>
+<p>Высота земли у цели минус высота земли под машиной. Если цель ниже, введите минус.</p>
+</section>
+<section class="out" aria-label="Расчёт" aria-live="polite">
+<div class="top">Угол на прицеле <span>ВЕРХНЯЯ ДУГА</span></div>
+<div id="angle">—</div>
+<div id="error" hidden></div>
+<div class="stats"><div>Дальность<b id="dist"></b></div><div>Азимут<b id="az"></b></div><div>Полёт<b id="time"></b></div></div>
+<svg id="plot" viewBox="0 0 460 154" role="img" aria-label="Форма траектории без рельефа">
+<defs><pattern id="cells" width="23" height="22" patternUnits="userSpaceOnUse"><path d="M23 0H0V22" fill="none" stroke="#324245"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#cells)"/>
+<g id="drawing"><path id="arc" fill="none" stroke="#baf16f" stroke-width="2.5"/><circle id="start" cx="12" r="5" fill="#baf16f"/><circle id="end" cx="448" r="6" fill="#ffb770"/></g>
+</svg>
+<p id="info"></p>
+</section>
+</div>
+<footer><span>Профили SquadCalc 46.4.0 · В игре не проверены</span><details><summary>Источники и ограничения</summary>
+<p>Для обычного Squad. <a href="https://github.com/sh4rkman/SquadCalc/blob/0a9453c30ea9196cff61b02aedc16629663d547b/src/data/weapons.js">Параметры сообщества</a> опубликованы до <a href="https://www.joinsquad.com/updates/squad-10-7-release-notes">обновления 10.7</a>. Патчноуты не подтверждают точность углов.</p>
+<p>Угол учитывает поправку прицела из профиля. Наклон машины, доступный ход установки, разброс и препятствия не проверяются. Масштаб графика по осям разный. В режиме дальности азимут неизвестен.</p>
+</details></footer>
+</main>
+<script type="module">/*code*/</script>
+</html>

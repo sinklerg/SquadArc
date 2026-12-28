@@ -1,0 +1,216 @@
+{
+  "Tigr_AGS17": {
+    "AGS-17 Plamya": "185 m/s"
+  },
+  "BTR4_AFU": {
+    "3UBR8 30mm Armor Piercing Discarding Sabot": "1004 m/s",
+    "3UOR6 30mm Fragmentation Tracer": "900 m/s",
+    "RK-2M-K Skif High Explosive Anti-Tank": "?",
+    "GPD-30 Fragmentation": "190 m/s"
+  },
+  "Armored_Technical2Seater_Camo_AGS17": {
+    "AGS-17 Plamya": "185 m/s"
+  },
+  "M113A3_MK19": {
+    "40mm Smoke Launchers": "50 m/s",
+    "Mk19 Grenade Machine Gun": "230 m/s"
+  },
+  "CSK131_QLZ87": {
+    "QLZ-87 Automatic Grenade Launcher - HEDP": "190 m/s"
+  },
+  "T72B3": {
+    "3BM60 125mm Armor-Piercing Sabot": "1300 m/s",
+    "3BK29M 125mm High Explosive Anti-Tank": "1100 m/s",
+    "3OF82 125mm Fragmentation": "1100 m/s"
+  },
+  "T64BM2_Cage": {
+    "3BM42 125mm Armor-Piercing Sabot": "1300 m/s",
+    "3BK18M 125mm High Explosive Anti-Tank": "1100 m/s",
+    "3OF26 125mm Fragmentation": "1100 m/s"
+  },
+  "T62": {
+    "3BM-4 115mm Armor-Piercing Sabot": "1300 m/s",
+    "BK-4M 115mm High Explosive Anti-Tank": "1100 m/s",
+    "OF-11 115mm Fragmentation": "1100 m/s",
+    "DshK": "850 m/s"
+  },
+  "M1A2": {
+    "M829A4 120mm Armor-Piercing Sabot": "1200 m/s",
+    "M830A1 120mm High Explosive Anti-Tank": "1100 m/s",
+    "M2A1 Browning CROWS": "890 m/s",
+    "M240B": "853 m/s"
+  },
+  "FV4034": {
+    "L27A1 CHARM 120mm Armor-Piercing Sabot": "1500 m/s",
+    "L31A7 120mm High Explosive Squash Head": "670 m/s",
+    "L37A2 RWS": "853 m/s"
+  },
+  "M60T": {
+    "M322 120mm Armor-Piercing Sabot": "1200 m/s",
+    "M339 120mm High Explosive": "1100 m/s",
+    "M85 HMG": "890 m/s"
+  },
+  "M1128": {
+    "M900 105mm Armor-Piercing Sabot": "1500 m/s",
+    "M456A2 105mm High Explosive Anti-Tank": "1100 m/s",
+    "M416 105mm White Phosphorus": "1100 m/s",
+    "M2A1 Browning": "890 m/s"
+  },
+  "ZTZ99_Desert_wCage": {
+    "DTC10-125 125mm Armor-Piercing Sabot": "1300 m/s",
+    "DTP10-125 125mm High Explosive Anti-Tank": "1100 m/s",
+    "DTB12-125 125mm High Explosive": "1100 m/s",
+    "QJC-88 RWS": "850 m/s"
+  },
+  "BMP1_AFU": {
+    "PG-15V High Explosive Anti-Tank": "435 m/s",
+    "OG-15V Fragmentation": "290 m/s",
+    "9M14P Malyutka-P High Explosive Anti-Tank": "?"
+  },
+  "BMP2": {
+    "3UBR8 30mm Armor Piercing Discarding Sabot": "1004 m/s",
+    "3UOR6 30mm Fragmentation Tracer": "900 m/s"
+  },
+  "BMD4M": {
+    "3UBR8 30mm Armor Piercing Discarding Sabot": "1004 m/s",
+    "3UOR6 30mm Fragmentation Tracer": "1004 m/s",
+    "3UOF19 100mm High-Explosive Fragmentation": "355 m/s"
+  },
+  "ZBD04A": {
+    "DTC10-30 30mm Armor Piercing": "970 m/s",
+    "DTB02-30 30mm High-Explosive Fragmentation": "970 m/s",
+    "DTB02-100 100mm High-Explosive Fragmentation": "355 m/s"
+  },
+  "ZBL08_HJ73C": {
+    "DTC041A-30 30mm Armor-Piercing Sabot": "1360 m/s",
+    "DTB02-30 30mm High Explosive Fragmentation": "950 m/s"
+  },
+  "LAV25": {
+    "M919 25mm Armor-Piercing Sabot": "1385 m/s",
+    "MK210 25mm High Explosive Incendiary": "1000 m/s",
+    "M240G": "853 m/s"
+  },
+  "BFV": {
+    "M919 25mm Armor-Piercing Sabot": "1385 m/s",
+    "MK210 25mm High Explosive Incendiary": "1000 m/s",
+    "BGM-71 TOW High Explosive Anti-Tank": "?"
+  },
+  "FV510": {
+    "NM225 30mm Armor-Piercing Sabot": "1300 m/s",
+    "NM232 30mm High Explosive Tracer": "1100 m/s"
+  },
+  "FV510UA_CTAS40": {
+    "Telescoped 40mm Armor-Piercing Sabot": "1500 m/s",
+    "Telescoped 40mm General-Purpose Tracer": "1200 m/s"
+  },
+  "M1064_M121_TLF": {
+    "M2A1 Browning": "890 m/s",
+    "M934A1 120mm High Explosive Impact": "142 m/s",
+    "M934A1 120mm High Explosive Near-Surface": "142 m/s"
+  },
+  "M1064A3_M121": {
+    "M2A1 Browning": "890 m/s",
+    "M934A1 120mm High Explosive Impact": "142 m/s",
+    "M934A1 120mm High Explosive Near-Surface": "142 m/s"
+  },
+  "Technical2Seater_Mortar_Black": {
+    "M821A1 81mm High Explosive": "110 m/s"
+  },
+  "BM21Grad_IMF": {
+    "9M22U 122mm Rocket": "200 m/s"
+  },
+  "Technical2Seater_White_UB32": {
+    "S5 Rockets": "300 m/s"
+  },
+  "2A6_Desert": {
+    "DM53 120mm Armor-Piercing Sabot": "1200 m/s",
+    "DM12 120mm High Explosive Anti-Tank": "1100 m/s",
+    "M240 Coaxial Machine Gun": "853 m/s",
+    "40mm Smoke Launchers": "50 m/s",
+    "C6A1 FLEX": "853 m/s"
+  },
+  "BTR82A_RUS": {
+    "3UBR8 30mm Armor Piercing Discarding Sabot": "1004 m/s",
+    "3UOR6 30mm Fragmentation Tracer": "900 m/s",
+    "PKT Coaxial Machine Gun": "855 m/s",
+    "40mm Smoke Launchers": "50 m/s"
+  },
+  "T72A_IMF": {
+    "3BM32 125mm Armor-Piercing Sabot": "1300 m/s",
+    "3BK18M 125mm High Explosive Anti-Tank": "1100 m/s",
+    "PKT Coaxial Machine Gun": "855 m/s",
+    "40mm Smoke Launchers": "50 m/s",
+    "3OF26 125mm Fragmentation": "1100 m/s",
+    "NSVT": "860 m/s"
+  },
+  "BMD1M": {
+    "PG-15V High Explosive Anti-Tank": "435 m/s",
+    "OG-15V Fragmentation": "290 m/s",
+    "PKT Machine Gun": "855 m/s",
+    "40mm Smoke Launchers": "50 m/s"
+  },
+  "M7A3_IFV": {
+    "M919 25mm Armor-Piercing Sabot": "1385 m/s",
+    "MK210 25mm High Explosive Incendiary": "1000 m/s",
+    "M240C Coaxial Machine Gun": "853 m/s",
+    "40mm Smoke Launchers": "50 m/s"
+  },
+  "Kozak_2M1_AGS": {
+    "40mm Smoke Launchers": "50 m/s",
+    "AGS-17 Plamya": "185 m/s"
+  },
+  "AUS_M1A1": {
+    "KEW-A2 120mm Armor-Piercing Sabot": "1200 m/s",
+    "M830A1 120mm High Explosive Anti-Tank": "1100 m/s",
+    "Mag58 Coaxial Machine Gun": "853 m/s",
+    "40mm Smoke Launchers": "50 m/s",
+    "M2A1 Browning CWS": "890 m/s"
+  },
+  "M1A1_USMC_Woodland": {
+    "M829A4 120mm Armor-Piercing Sabot": "1200 m/s",
+    "M830A1 120mm High Explosive Anti-Tank": "1100 m/s",
+    "M240 Coaxial Machine Gun": "853 m/s",
+    "40mm Smoke Launchers": "50 m/s",
+    "M2A1 Browning": "890 m/s"
+  },
+  "T72S_GFI": {
+    "BM32 125mm Armor-Piercing Sabot": "1300 m/s",
+    "BK18M 125mm High Explosive Anti-Tank": "1100 m/s",
+    "PKT Coaxial Machine Gun": "855 m/s",
+    "40mm Smoke Launchers": "50 m/s",
+    "OF26 125mm Fragmentation": "1100 m/s",
+    "NSVT": "860 m/s"
+  },
+  "MATV_Mk19": {
+    "Mk19 Grenade Machine Gun": "230 m/s"
+  },
+  "M1151_Light_Mk19": {
+    "Mk19 Grenade Machine Gun": "230 m/s"
+  },
+  "PARS3_MK19": {
+    "40mm Smoke Launchers": "50 m/s",
+    "RWS MK19": "230 m/s"
+  },
+  "BTR-D_AGS17": {
+    "40mm Smoke Launchers": "50 m/s",
+    "AGS-17 Plamya": "185 m/s",
+    "PKT Machine Gun": "855 m/s"
+  },
+  "Safir_AGS-17": {
+    "AGS-17 Plamya": "185 m/s"
+  },
+  "M113A2T_MK19_TLF": {
+    "40mm Smoke Launchers": "50 m/s",
+    "Mk19 Grenade Machine Gun": "230 m/s"
+  },
+  "Kraz_6322_BM21Grad": {
+    "9M22U 122mm Rocket": "200 m/s"
+  },
+  "LAV6_Desert": {
+    "M919 25mm Armor-Piercing Sabot": "1450 m/s",
+    "MK210 25mm High Explosive Incendiary": "1000 m/s",
+    "C6 Coaxial Machine Gun": "853 m/s",
+    "40mm Smoke Launchers": "50 m/s",
+    "C6A1 FLEX": "853 m/s"
+  }
+}

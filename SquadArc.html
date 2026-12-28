@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squad Arc · Навесная стрельба</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--green:#baf16f;--dim:#b2bfc0;--line:#344245}
+body{margin:0;background:#101718;color:#f0f3ef;font:16px/1.45 "Segoe UI",sans-serif}
+main{width:min(960px,94%);margin:4vh auto}
+header,footer,.top,strong{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+strong{font:700 19px Consolas,monospace;letter-spacing:1px;color:var(--green)}
+small,.top span{font:13px Consolas,monospace;color:var(--dim)}
+h1{font-size:clamp(28px,4vw,40px);margin:24px 0;letter-spacing:-.03em}
+.columns{display:grid;grid-template-columns:4fr 6fr;gap:16px}
+section{min-width:0;background:#192325;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,30px)}
+label,.stats,.top,p,footer{font-size:14px;color:var(--dim)}
+label{display:block}
+select,input:not([type=radio]){width:100%;margin:7px 0 16px;padding:11px 12px;border:1px solid #485658;background:#101718;color:white;border-radius:7px;font:16px "Segoe UI",sans-serif}
+input:not([type=radio]){font-family:Consolas,monospace;font-size:19px}
+input:focus,select:focus,.tabs label:focus-within{outline:2px solid var(--green)}
+.tabs,.pair,.stats{display:flex;gap:8px}
+.tabs{background:#101718;padding:4px;border-radius:8px;margin:6px 0 18px}
+.tabs input{position:absolute;opacity:0}
+.tabs label,.pair label,.stats div{flex:1;min-width:0}
+.tabs label{padding:9px 0;text-align:center;cursor:pointer;border-radius:5px}
+.tabs label:has(:checked){background:#344644;color:var(--green)}
+p{margin:0}#coords p{margin-bottom:14px}
+#angle{font:700 clamp(62px,9vw,100px)/1.18 Consolas,monospace;letter-spacing:-.06em;color:var(--green);margin:6px 0 14px}
+#error,footer>span{color:#ffbf81}#error{margin-bottom:15px}
+.stats{border-top:1px solid var(--line);padding:18px 0}
+b{display:block;font:600 clamp(16px,2.1vw,22px)/1.8 Consolas,monospace;color:white;white-space:nowrap}
+#plot{width:100%;background:#131d1e;border-radius:7px;margin:6px 0 12px}
+footer{align-items:flex-start;margin:18px 0;flex-wrap:wrap}
+details[open]{width:100%}summary,a{color:var(--green);cursor:pointer}
+details p{margin:10px 0}
+@media(max-width:750px){.columns{grid-template-columns:1fr}main{max-width:530px}small{font-size:11px}strong{font-size:16px;gap:6px}h1{margin:16px 0}main{margin:16px auto}b{font-size:clamp(14px,4.2vw,20px)}}
+</style>
+<main>
+<header><strong><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 25Q16 -18 33 23M2 25H13M27 25H35" fill="none" stroke="currentColor" stroke-width="3"/></svg>SQUAD ARC</strong><small>V0.1 &nbsp; / &nbsp; SQUAD 10.7.1</small></header>
+<h1>Навесная стрельба</h1>
+<div class="columns">
+<section aria-label="Ввод">
+<label>Техника<select id="vehicle"><option value="m121">M1064A3 · M121</option><option value="pickup">Пикап · Technical Mortar</option></select></label>
+<label id="ammo">Боеприпас<select id="shell"><option value="impact">Impact · при ударе</option><option value="air">Near Surface · над землёй</option></select></label>
+<div class="tabs">
+<label><input name="mode" type="radio" checked id="manual">Дальность</label>
+<label><input name="mode" type="radio" id="grid">Квадраты</label>
+</div>
+<label id="direct">По горизонтали, м<input id="range" inputmode="decimal" value="1000"></label>
+<div id="coords" hidden>
+<div class="pair"><label>Техника<input id="from" value="D5-5-5"></label><label>Цель<input id="to" value="G4-8-3"></label></div>
+<p>Сетка 300 м · латиница · 7 слева вверху, 1 слева внизу.</p>
+</div>
+<label>Перепад высот, м<input id="height" value="0" inputmode="text"></label>
+<p>Высота земли у цели минус высота земли под машиной. Если цель ниже, введите минус.</p>
+</section>
+<section class="out" aria-label="Расчёт" aria-live="polite">
+<div class="top">Угол на прицеле <span>ВЕРХНЯЯ ДУГА</span></div>
+<div id="angle">—</div>
+<div id="error" hidden></div>
+<div class="stats"><div>Дальность<b id="dist"></b></div><div>Азимут<b id="az"></b></div><div>Полёт<b id="time"></b></div></div>
+<svg id="plot" viewBox="0 0 460 154" role="img" aria-label="Форма траектории без рельефа">
+<defs><pattern id="cells" width="23" height="22" patternUnits="userSpaceOnUse"><path d="M23 0H0V22" fill="none" stroke="#324245"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#cells)"/>
+<g id="drawing"><path id="arc" fill="none" stroke="#baf16f" stroke-width="2.5"/><circle id="start" cx="12" r="5" fill="#baf16f"/><circle id="end" cx="448" r="6" fill="#ffb770"/></g>
+</svg>
+<p id="info"></p>
+</section>
+</div>
+<footer><span>Профили SquadCalc 46.4.0 · В игре не проверены</span><details><summary>Источники и ограничения</summary>
+<p>Для обычного Squad. <a href="https://github.com/sh4rkman/SquadCalc/blob/0a9453c30ea9196cff61b02aedc16629663d547b/src/data/weapons.js">Параметры сообщества</a> опубликованы до <a href="https://www.joinsquad.com/updates/squad-10-7-release-notes">обновления 10.7</a>. Патчноуты не подтверждают точность углов.</p>
+<p>Угол учитывает поправку прицела из профиля. Наклон машины, доступный ход установки, разброс и препятствия не проверяются. Масштаб графика по осям разный. В режиме дальности азимут неизвестен.</p>
+</details></footer>
+</main>
+<script type="module">// SquadCalc 46.4.0, src/data/weapons.js and src/app.js. See README.md.
+const vehicles = {
+  m121: {speed:142, mount:3, zero:0, min:340, maxAngle:85.3},
+  pickup: {speed:110, mount:2.5, zero:5, min:51, maxAngle:90}
+};
+const g = 9.78;
+
+function point(label) {
+  const match = /^([A-Z])([1-9]\d?)((?:-[1-9]){0,3})$/.exec(label.trim().toUpperCase());
+  if (!match) throw Error('Введите квадрат латиницей, например D5-7-3.');
+  let size = 300;
+  let x = (match[1].charCodeAt(0)-65)*size;
+  let y = (Number(match[2])-1)*size;
+  for (const n of match[3].split('-').slice(1)) {
+    size /= 3;
+    x += ((n-1)%3)*size;
+    y += (2-Math.floor((n-1)/3))*size;
+  }
+  return {x:x+size/2, y:y+size/2, size};
+}
+
+function between(from,to) {
+  const a = point(from), b = point(to);
+  const east = b.x-a.x, north = a.y-b.y;
+  const distance = Math.hypot(east,north);
+  if (distance < 1e-6) throw Error('Точки совпадают. Уточните подквадраты.');
+  const bearing = (Math.atan2(east,north)*180/Math.PI+360)%360;
+  return {distance, bearing, uncertainty:(a.size+b.size)/Math.SQRT2};
+}
+
+function solve(id, distance, height) {
+  const v = vehicles[id];
+  if (!v || !Number.isFinite(distance) || distance<=0 || !Number.isFinite(height))
+    throw Error('Проверьте дальность и перепад высот.');
+  if (distance < v.min-1e-8) throw Error('Минимум для этого профиля — '+v.min+' м.');
+  const dz = height-v.mount;
+  // Solve the vertical motion as a quadratic in squared time, choosing the longer flight.
+  const k = v.speed**2 - g*dz;
+  const disc = k*k - g*g*(distance**2+dz**2);
+  if (disc < 0 || !Number.isFinite(disc)) throw Error('Цель за пределами дальности модели.');
+  const time = Math.sqrt(2*(k+Math.sqrt(disc)))/g;
+  const rise = dz+g*time*time/2;
+  const angle = Math.atan2(rise,distance)*180/Math.PI-v.zero;
+  if (angle>v.maxAngle || angle<0 || !Number.isFinite(angle))
+    throw Error('Угол вне диапазона профиля.');
+  return {angle,time, altitude: f=>v.mount+rise*f-g*(time*f)**2/2};
+}
+
+
+const el = id => document.getElementById(id);
+const show = (id,value) => { el(id).textContent=value; };
+const fmt = n => n.toFixed(1).replace('.',',');
+function numeric(id) {
+  const raw = el(id).value.trim();
+  if (!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(raw))
+    throw Error('Введите число в поле «'+el(id).labels[0].textContent+'».');
+  return Number(raw.replace(',','.'));
+}
+function draw(result) {
+  const samples = Array.from({length:101},(_,i)=>result.altitude(i/100));
+  const min = Math.min(...samples), span = Math.max(...samples)-min;
+  const y = i => 140-126*(samples[i]-min)/span;
+  el('arc').setAttribute('d',samples.map((_,i)=>(i?'L':'M')+(12+4.36*i)+' '+y(i)).join(' '));
+  el('start').setAttribute('cy',y(0));
+  el('end').setAttribute('cy',y(100));
+}
+function update() {
+  const id = el('vehicle').value;
+  const grid = el('grid').checked;
+  el('direct').hidden = grid;
+  el('coords').hidden = !grid;
+  el('ammo').hidden = id!=='m121';
+  el('error').hidden = true;
+  el('drawing').style.display='none';
+  for (const key of ['angle','dist','az','time']) show(key,'—');
+  const notes = [];
+  try {
+    const target = grid ? between(el('from').value,el('to').value) : {distance:numeric('range')};
+    if (grid) {
+      show('az',fmt(Math.round(target.bearing*10)%3600/10)+'°');
+      notes.push('По центрам ячеек. Из-за размера ячеек дальность может отличаться до '+Math.ceil(target.uncertainty)+' м.');
+    }
+    if (target.distance>0 && target.distance<1e6) show('dist',fmt(target.distance)+' м');
+    const result = solve(id,target.distance,numeric('height'));
+    show('angle',fmt(result.angle)+'°');
+    show('time',fmt(result.time)+' с');
+    draw(result);
+    el('drawing').style.display='';
+    if (id==='m121' && el('shell').value==='air')
+      notes.push('У обеих мин одинаковая скорость в профиле. Время дано до уровня земли, подрыв произойдёт раньше.');
+    else notes.push('Расчёт до уровня земли у цели. Рельеф между точками не учтён.');
+  } catch (error) {
+    show('error',error.message);
+    el('error').hidden=false;
+  }
+  show('info',notes.join(' '));
+}
+document.addEventListener('input',update);
+window.addEventListener('pageshow',update);
+update();
+</script>
+</html>

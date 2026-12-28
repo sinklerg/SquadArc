@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'">
+<title>Squad Arc</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+<strong><svg width="32" height="26" viewBox="0 0 36 28"><path d="M2 25Q16 -18 33 23" fill="none" stroke="#8ad2dc" stroke-width="3"/><circle cx="32" cy="21" r="4" fill="#ffb562"/></svg>Squad Arc</strong>
+<select id="maps" aria-label="Карта"></select>
+<div class="tabs"><button id="sat" class="active">Карта</button><button id="relief">Рельеф</button></div>
+<button id="grid" class="active">Сетка</button>
+<button id="toggle">Оверлей выкл.</button>
+<button id="calibrate">Калибровка</button>
+<button id="help" aria-label="Справка" title="Справка">?</button>
+</header>
+<main>
+<section id="field">
+<canvas id="map" aria-label="Карта местности"></canvas>
+<div id="zoom"><button id="plus" title="Приблизить">+</button><button id="minus" title="Отдалить">−</button><button id="fit" title="Показать карту целиком">⛶</button></div>
+<div id="status">Загрузка карты…</div>
+<div id="legend" hidden>Ниже <i></i> Выше</div>
+</section>
+<aside>
+<section>
+<label>Техника<select id="vehicle"></select></label>
+<label id="ammo">Боеприпас<select id="shell"></select></label>
+</section>
+<section>
+<div class="row"><h2>Позиции</h2><button class="link" id="reset">Сбросить</button></div>
+<div class="pair"><button id="a"><i></i>Я <b id="apos">—</b></button><button id="b"><i></i>Цель <b id="bpos">—</b></button></div>
+<label class="row" id="fixed"><span><input id="manual" type="checkbox"> Задать дистанцию</span><span><input type="text" inputmode="decimal" id="range" aria-label="Дистанция в метрах" value="1000"> м</span></label>
+<p id="guide"></p>
+</section>
+<section class="solution">
+<h2>Наведение</h2>
+<div class="pair meters">
+<div>Азимут <b id="bearing">—</b></div><div>Прицел <b id="elevation">—</b></div>
+</div>
+<p id="hudText"></p>
+<div id="warning" role="status"></div>
+<div class="stats"><div>Дальность<b id="dist">—</b></div><div>Перепад<b id="dz">—</b></div><div>Полёт<b id="tof">—</b></div></div>
+<details id="graphs"><summary>Шкалы и рельеф</summary>
+<canvas id="scope" width="640" height="256" aria-label="Компас и шкала угла прицела"></canvas>
+<canvas id="profile" width="640" height="152" aria-label="Профиль рельефа"></canvas><p id="terrain"></p></details>
+</section>
+<section class="motion">
+<div class="row"><h2>Подъём прицела <kbd>F9</kbd></h2><button class="link" id="motionSetup">Настроить</button></div>
+<p id="motionText"></p>
+</section>
+</aside>
+</main>
+<footer><span id="cursor">Колесо — масштаб · Перетаскивание — сдвиг</span><span>Ctrl + Alt + F8 &nbsp; Оверлей</span></footer>
+<dialog id="motionDialog">
+<div class="row"><h2>Подъём по F9</h2><button id="motionDone">Готово</button></div>
+<p id="motionName"></p>
+<label>Режим<select id="action"><option value="off">Выключен</option><option value="trial">Замер чувствительности</option><option value="relative">От центра на видимой цели</option><option value="from">От текущего угла прицела</option></select></label>
+<p id="how"></p>
+<label id="gainLabel">Подъём за один замер<input id="gain" type="number" step="any" min="0.001" max="1600" placeholder="Изменение показания"></label>
+<label id="originLabel">Текущее показание<input id="origin" type="number" step="any" placeholder="Значение перед нажатием"></label>
+<p id="motionInfo"></p>
+<p>Включите оверлей и выберите цель. F9 работает в активном окне Squad. Повторное нажатие во время движения останавливает его. При смене зума повторите замер. Для новой цели верните прицел в исходное положение.</p>
+<p>Работает только с вертикальным управлением мышью. Игра может игнорировать ввод. Перед использованием проверьте правила сервера.</p>
+</dialog>
+<dialog id="about">
+<div class="row"><h2>Как пользоваться</h2><button id="close">Закрыть</button></div>
+<p>Выберите карту и технику. Первым кликом отметьте машину, вторым — цель. Чтобы переместить машину, нажмите «Я». Кнопка «Сбросить» удаляет обе отметки.</p>
+<p>Для известной дистанции включите «Задать дистанцию», введите метры по горизонтали и щёлкните в направлении цели. Оранжевая метка встанет на окружности. Без направления одна дальность даёт множество точек.</p>
+<p>Включите оверлей и вернитесь в оконный или безрамочный режим Squad. Точка видна только при активном окне игры и наличии расчёта. Для проверки откройте «Калибровка». Настройте каждый зум отдельно.</p>
+<p>При прямой видимости совместите оранжевую точку с целью. При положительной поправке точка ниже центра, поэтому штатное перекрестие окажется выше цели. Если цель скрыта, ориентируйтесь по азимуту и углу, а не по изображению местности.</p>
+<p>Для миномётов используйте два деления неподвижной вертикальной шкалы. Если деления прокручиваются, выставляйте угол по числу на панели. Приложение не отслеживает движение ствола и не считывает данные из игры.</p>
+<p>Проверяется только рельеф. Здания, деревья, вода, уклон машины, ограничения сектора наведения и разброс могут повлиять на результат. Высоты относительные. Для Near Surface рассчитано время до земли.</p>
+<p>Данные SquadCalc 46.4.0, © Maxime “sharkman” Boussard, github.com/sh4rkman/SquadCalc, Squad Intelligence и Squad Ballistics. Карты из Squad SDK принадлежат Offworld Industries. Только для личного некоммерческого использования. Проверка в Squad 10.7.1 ещё нужна.</p>
+</dialog>
+<dialog id="settings">
+<div class="row"><h2>Калибровка метки</h2><button id="done">Готово</button></div>
+<p id="profileName"></p>
+<div class="pair"><label>Настройка зума<select id="zoomSlot"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Тип метки<select id="kind"><option value="direct">Совместить с целью</option><option value="scale">Деление шкалы</option><option value="numbers">Только числа</option></select></label></div>
+<div id="directBox">
+<p>Укажите горизонтальное поле зрения оптики при этом увеличении. 120° из игры — исходное значение для проверки. Укажите поправку нуля, если прицел уже компенсирует падение.</p>
+<div class="pair"><label>FOV оптики, °<input id="fov" type="number" min="0.5" max="175" step="any"></label><label>Ноль, °<input id="zero" type="number" min="-45" max="45" step="any"></label></div>
+<details id="learn"><summary>Определить FOV по двум отметкам дальности</summary>
+<p>Загрузите скриншот ниже. Укажите дальность центрального перекрестия и второй, более дальней риски. Нажмите «Разметить» и щёлкните обе отметки по порядку.</p>
+<div class="pair"><label>Центр, м<input type="number" min="0" id="dNear" value="0"></label><label>Риска, м<input type="number" min="1" id="dFar" value="800"></label></div>
+<button id="learnBtn">Разметить</button></details>
+</div>
+<div id="scaleBox">
+<p>Только для неподвижной линейной шкалы. Укажите два разных угла в градусах и координаты их делений от верхнего края. Для MIL используйте значения в MIL.</p>
+<div class="pair"><label>Значение 1<input id="a1" type="number" step="any"></label><label>Значение 2<input id="a2" type="number" step="any"></label><label>Y₂, пикс.<input id="y2" type="number" min="0" step="any"></label></div>
+</div>
+<div id="coordinates">
+<div class="pair"><label>Ширина<input id="sw" type="number" min="320" max="16384"></label><label>Высота<input id="sh" type="number" min="240" max="16384"></label>
+<label>X, пикс.<input id="cx" type="number" min="0" step="any"></label><label id="yLabel"><span>Y, пикс.</span><input id="cy" type="number" min="0" step="any"></label></div>
+<label>Скриншот для разметки (по желанию)<input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></label>
+<p id="photoHint"></p><img id="shot" alt="Разметка прицела" hidden>
+</div>
+<p id="hotkey"></p><p id="result"></p>
+<div class="row"><button id="defaults">Сброс профиля</button><button id="testHud">Показать на 5 с</button></div>
+<p>Значения сохраняются на этом ПК отдельно для каждой машины, боеприпаса и зума. Картинка не сохраняется.</p>
+</dialog><script type="module" src="app.js"></script></body></html>

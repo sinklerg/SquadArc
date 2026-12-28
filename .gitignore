@@ -1,0 +1,31 @@
+# Windows, .NET and Python output
+/App/
+/App04/
+/dist/
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.pdb
+**/__pycache__/
+.venv/
+.env
+.env.*
+Thumbs.db
+.DS_Store
+
+# Local copies of map assets and unmodified reference downloads
+/desktop/web/maps/
+/data-source/*-heightmap.png
+/data-source/preview.png
+/data-source/ballistics.json
+/data-source/links.txt
+/data-source/wiki70.json
+
+# Test output, except the published example and summary
+/verify/aims.json
+/verify/hud.png
+/verify/preview.png
+
